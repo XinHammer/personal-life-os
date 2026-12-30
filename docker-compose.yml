@@ -1,0 +1,18 @@
+services:
+  personal-life-os:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /data
+      TIME_ZONE: ${TIME_ZONE:-UTC}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?Set OWNER_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      AGENT_READONLY_TOKEN: ${AGENT_READONLY_TOKEN:-}
+    volumes:
+      - life-os-data:/data
+    restart: unless-stopped
+volumes:
+  life-os-data:

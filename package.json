@@ -1,0 +1,31 @@
+{
+  "name": "personal-life-os",
+  "version": "1.0.0",
+  "description": "Self-hosted Personal Life OS dashboard and warm-paper AI Field Guide powered by Node.js built-in SQLite with zero runtime dependencies.",
+  "private": false,
+  "license": "MIT",
+  "author": "XinHammer (https://xinhammer.cn)",
+  "homepage": "https://github.com/XinHammer/personal-life-os",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/XinHammer/personal-life-os.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run sync:guide && npm run build && node --test tests/*.test.mjs",
+    "sync:guide": "node scripts/sync-guide.mjs",
+    "verify:clean": "node scripts/verify-clean.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

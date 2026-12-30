@@ -1,0 +1,155 @@
+{
+  "prompts": [
+    {
+      "id": "accessibility-pass",
+      "title": "Accessibility Pass",
+      "tier": "specialized",
+      "scene": "Design",
+      "tags": [
+        "accessibility",
+        "interface"
+      ],
+      "prompt": "Review keyboard operation, focus order, semantic structure, accessible names, contrast, zoom, and reduced motion. Report reproducible issues and suggest the smallest fixes. Do not infer accessibility from appearance alone."
+    },
+    {
+      "id": "api-contract",
+      "title": "API Contract Review",
+      "tier": "specialized",
+      "scene": "Architecture",
+      "tags": [
+        "api",
+        "contracts"
+      ],
+      "prompt": "Review the API contract for authentication, authorization, validation, idempotency, error shape, pagination, and compatibility. Provide concrete requests and expected status codes for the critical paths."
+    },
+    {
+      "id": "data-boundary",
+      "title": "Data Boundary Map",
+      "tier": "specialized",
+      "scene": "Architecture",
+      "tags": [
+        "data",
+        "privacy",
+        "architecture"
+      ],
+      "prompt": "Map each data item from input to storage, processing, and output. Mark trust boundaries, retention, access controls, and deletion paths. Identify unnecessary collection and propose the least-data design that meets the feature need."
+    },
+    {
+      "id": "decision-brief",
+      "title": "First-principles Decision Brief",
+      "tier": "core",
+      "scene": "Decisions",
+      "tags": [
+        "decisions",
+        "tradeoffs"
+      ],
+      "prompt": "Frame the decision in one sentence. List the relevant constraints, viable options, reversibility, cost of delay, and strongest evidence. Recommend one option, explain the key tradeoff, and state what new evidence would change the recommendation."
+    },
+    {
+      "id": "documentation-drift",
+      "title": "Documentation Drift Check",
+      "tier": "on-demand",
+      "scene": "Maintenance",
+      "tags": [
+        "documentation",
+        "drift"
+      ],
+      "prompt": "Compare the documented commands, configuration, routes, and behavior with the current implementation. List only verifiable mismatches with source locations. Propose precise documentation edits and flag claims that need human confirmation."
+    },
+    {
+      "id": "incident-timeline",
+      "title": "Incident Timeline Builder",
+      "tier": "on-demand",
+      "scene": "Operations",
+      "tags": [
+        "incident",
+        "timeline"
+      ],
+      "prompt": "Build a timestamped incident timeline from the supplied evidence. Distinguish events from interpretations, record confidence and source for each entry, and end with unresolved questions and follow-up actions."
+    },
+    {
+      "id": "pre-ship-scrub",
+      "title": "Pre-ship Security and Privacy Scrub",
+      "tier": "core",
+      "scene": "Release",
+      "tags": [
+        "security",
+        "privacy",
+        "release"
+      ],
+      "prompt": "Review the full change for exposed credentials, personal data, unsafe logging, permissive access, injection risks, and accidental network calls. Cite each finding with evidence and severity. Verify the final artifact contains no private configuration or user data."
+    },
+    {
+      "id": "read-only-root-cause",
+      "title": "Read-only Root Cause Investigation",
+      "tier": "core",
+      "scene": "Engineering",
+      "tags": [
+        "debugging",
+        "investigation"
+      ],
+      "prompt": "Trace the reported behavior from its entry point. Inspect relevant code and history, then report the most likely root cause with file and line evidence. Do not edit files. Separate confirmed facts from hypotheses and list the smallest safe fix."
+    },
+    {
+      "id": "restate-requirements",
+      "title": "Restate Requirements Before Coding",
+      "tier": "core",
+      "scene": "Planning",
+      "tags": [
+        "requirements",
+        "scope"
+      ],
+      "prompt": "Before changing anything, restate the requested outcome, constraints, acceptance checks, and affected surfaces. Identify ambiguities and choose the smallest implementation that satisfies the stated goal. Wait for clarification only when an ambiguity changes the result materially."
+    },
+    {
+      "id": "review-note",
+      "title": "Explain a Change for Review",
+      "tier": "on-demand",
+      "scene": "Collaboration",
+      "tags": [
+        "review",
+        "communication"
+      ],
+      "prompt": "Write a concise review note: outcome, files and behavior changed, verification run, and known risks. Link each claim to a file, test, or command result. Call out anything a reviewer should inspect closely."
+    },
+    {
+      "id": "smallest-change",
+      "title": "Smallest Useful Change",
+      "tier": "on-demand",
+      "scene": "Engineering",
+      "tags": [
+        "scope",
+        "maintainability"
+      ],
+      "prompt": "Find the smallest change that fully addresses the user-visible problem. Trace callers and data flow before editing. Avoid unrelated cleanup. Explain what changed, why, how it was verified, and any remaining limitation."
+    },
+    {
+      "id": "test-behavior",
+      "title": "Test the Behavior, Not the Mock",
+      "tier": "on-demand",
+      "scene": "Quality",
+      "tags": [
+        "testing",
+        "behavior"
+      ],
+      "prompt": "Design checks around observable behavior and meaningful failure modes. Include normal, boundary, and unauthorized cases. Keep setup close to production behavior and avoid assertions that merely restate implementation details."
+    }
+  ],
+  "specs": [
+    {
+      "id": "ai-collaboration-rules",
+      "title": "AI Collaboration Rules",
+      "html": "<h1>AI Collaboration Rules</h1>\n<h2>Work sequence</h2>\n<ol><li>Restate the requested outcome and constraints.</li><li>Inspect the relevant files and current behavior.</li><li>Propose the smallest safe change when scope is uncertain.</li><li>Make edits only within the authorized boundary.</li><li>Run the requested checks and report exact results.</li></ol>\n<h2>Evidence</h2>\n<p>Separate observed facts from assumptions. Cite file paths and line numbers. Do not claim a check passed unless it ran successfully.</p>\n<h2>Privacy</h2>\n<p>Use synthetic examples. Do not copy credentials, personal records, or private configuration into prompts, logs, or documentation.</p>"
+    },
+    {
+      "id": "design-principles",
+      "title": "Design Principles",
+      "html": "<h1>Design Principles</h1>\n<h2>Purpose</h2>\n<p>Make the next useful action easy to find while keeping the interface calm and readable.</p>\n<h2>Principles</h2>\n<ul><li>Put the primary action near the information needed to use it.</li><li>Prefer clear hierarchy and whitespace over decorative borders.</li><li>Keep labels concrete and controls keyboard accessible.</li><li>Show empty, loading, success, and error states explicitly.</li><li>Use color as a cue alongside text or shape.</li><li>Design mobile layouts without horizontal overflow.</li></ul>\n<h2>Review</h2>\n<p>Check the smallest viewport, keyboard focus, contrast, and content density before shipping.</p>"
+    },
+    {
+      "id": "shipping-checklist",
+      "title": "Shipping Checklist",
+      "html": "<h1>Shipping Checklist</h1>\n<ul><li>Requirements and affected surfaces are clear.</li><li>Authentication and authorization cover every route.</li><li>Inputs are validated and output is safely encoded.</li><li>Secrets and private data are absent from the artifact.</li><li>Responsive layout and keyboard behavior are checked.</li><li>Tests cover important success and rejection cases.</li><li>Build and production startup succeed.</li><li>Documentation matches the shipped behavior.</li><li>Rollback or recovery steps are known.</li></ul>"
+    }
+  ]
+}
